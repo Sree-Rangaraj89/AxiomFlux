@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AxiomFlux - YouTube Downloader</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-logo-container">
+            <img src="AxiomFlux.jpg" alt="AxiomFlux Logo" class="loader-logo">
+            <div class="loader-spinner"></div>
+            <div class="loader-credits">
+                <p class="loader-made-by">Made by <strong>Sree Rangaraj K</strong></p>
+                <p class="loader-produced-by">Produced by <strong>AxiomProductions</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Particle Background -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-container">
+            <a href="index.html" class="logo-link">
+                <img src="AxiomFlux.jpg" alt="AxiomFlux Logo" class="header-logo">
+            </a>
+        </div>
+        <nav class="nav">
+            <a href="index.html" class="nav-link active">Home</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="terms.html" class="nav-link">Terms</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <span class="theme-icon">🌙</span>
+        </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2 class="slogan">Paste • Click • Save — The Axiom Way.</h2>
+                
+                <!-- URL Input Card -->
+                <div class="glass-card input-card">
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="youtubeUrl" 
+                            class="url-input" 
+                            placeholder="Paste YouTube URL here..."
+                            autocomplete="off"
+                        >
+                        <button class="paste-btn" id="pasteBtn">
+                            <span>📋</span>
+                        </button>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn btn-primary" id="fetchBtn">
+                            <span>Fetch Video</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Video Info Card -->
+                <div class="glass-card video-info-card" id="videoInfoCard" style="display: none;">
+                    <div class="video-thumbnail-container">
+                        <img id="videoThumbnail" src="" alt="Video thumbnail" class="video-thumbnail">
+                        <div class="video-duration" id="videoDuration"></div>
+                    </div>
+                    <div class="video-details">
+                        <h3 class="video-title" id="videoTitle"></h3>
+                        <div class="video-meta">
+                            <span id="videoChannel"></span>
+                            <span id="videoViews"></span>
+                        </div>
+                    </div>
+
+                    <!-- Download Options -->
+                    <div class="download-options">
+                        <div class="download-section">
+                            <h4 class="section-title">Download Video</h4>
+                            <div class="quality-grid" id="videoQualities"></div>
+                        </div>
+                        <div class="download-section">
+                            <h4 class="section-title">Download Audio (MP3)</h4>
+                            <div class="quality-grid" id="audioQualities"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading Overlay -->
+                <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+                    <div class="loader">
+                        <div class="loader-ring"></div>
+                        <p class="loader-text">Processing...</p>
+                    </div>
+                </div>
+
+                <!-- Error Message -->
+                <div class="error-message" id="errorMessage" style="display: none;"></div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="history-section" id="historySection" style="display: none;">
+            <h3 class="section-heading">Recent Downloads</h3>
+            <div class="history-list" id="historyList"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <img src="AxiomFlux.jpg" alt="AxiomFlux Logo" class="footer-logo">
+            <p>&copy; 2025 AxiomFlux — Developed by <strong>Sree Rangaraj K</strong> | Produced by <strong>AxiomProductions</strong></p>
+        </div>
+    </footer>
+
+    <!-- Floating Logo Watermark -->
+    <div class="watermark">
+        <span>AxiomFlux</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
